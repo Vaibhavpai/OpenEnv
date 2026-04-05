@@ -1,0 +1,31 @@
+# ── Core (always required) ────────────────────────────────────────────────────
+pydantic>=2.0
+pyyaml
+pytest
+python-dotenv>=1.0.0
+
+# ── LLM Integration ──────────────────────────────────────────────────────────────
+groq>=0.4.0                   # Groq API client for LLM agents
+
+# ── Inference & Web UI ─────────────────────────────────────────────────────────
+gradio>=3.50.0                # Gradio web interface for interactive testing
+fastapi>=0.104.0             # REST API backend
+uvicorn>=0.24.0              # ASGI server for FastAPI
+pydantic>=2.0
+
+# ── RL training (required for train.py) ──────────────────────────────────────
+# Install PyTorch separately from https://pytorch.org/get-started/locally/
+# matching your CUDA version, then install the rest:
+#
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+#
+transformers>=4.40.0
+trl>=0.8.6
+accelerate>=0.28.0
+datasets>=2.18.0
+
+# ── Optional but recommended ──────────────────────────────────────────────────
+# wandb              # experiment tracking  (--report_to wandb)
+# bitsandbytes       # 4/8-bit quantisation on NVIDIA GPUs
+# flash-attn         # FlashAttention-2  (speeds up training significantly)
